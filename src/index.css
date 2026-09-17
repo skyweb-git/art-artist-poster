@@ -1,0 +1,585 @@
+/* ==========================================================================
+   Design System & Variable Declarations
+   ========================================================================== */
+:root {
+  /* Workspace Colors */
+  --bg-workspace: #080b11;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  /* Primary Accents */
+  --accent: #c51d24;
+  --accent-glow: rgba(197, 29, 36, 0.35);
+  
+  /* Poster Colors */
+  --poster-red: #c51d24;
+  --poster-black: #000000;
+  --poster-white: #ffffff;
+  
+  /* Typography */
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-poster: 'Outfit', sans-serif;
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-workspace);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Background Mesh Gradient */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: 
+    radial-gradient(circle at 50% 15%, rgba(197, 29, 36, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 10% 85%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Workspace Layout */
+.workspace-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem 1.25rem;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 1.25rem;
+  animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.app-title {
+  font-family: var(--font-poster);
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(120deg, #ffffff 60%, #e0e0e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.35rem;
+}
+
+.app-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   Poster Preview Mockup (Prominent Desktop Display)
+   ========================================================================== */
+.poster-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 680px; /* Increased desktop poster width from 480px to 680px */
+  margin: 0 auto;
+  animation: scaleUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.poster-border-highlight {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.poster-frame {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background: #ffffff;
+  box-shadow: 
+    0 30px 60px -15px rgba(0, 0, 0, 0.85),
+    0 0 50px rgba(197, 29, 36, 0.15);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.poster-template-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Overlay Boxes on top of Red Squares for New S17 Template */
+.poster-overlay-box {
+  position: absolute;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background-color: var(--poster-red);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.poster-overlay-box.has-image {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Left Box ("Art") */
+.sec-art-box {
+  left: 0.0%;
+  top: 54.52%;
+  width: 47.59%;
+  height: 28.0%;
+}
+
+/* Right Box ("Artist") */
+.sec-artist-box {
+  left: 48.15%;
+  top: 54.52%;
+  width: 51.85%;
+  height: 28.0%;
+}
+
+.poster-overlay-box.empty {
+  outline: 2px dashed rgba(255, 255, 255, 0.65);
+  outline-offset: -10px;
+}
+
+.poster-overlay-box:hover {
+  filter: brightness(1.05);
+}
+
+.poster-overlay-box.empty:hover {
+  outline-color: #ffffff;
+  background-color: #d6222b;
+}
+
+.box-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: none;
+  transform: scale(1.02);
+}
+
+.placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #ffffff;
+  font-family: var(--font-poster);
+  pointer-events: none;
+}
+
+.upload-icon-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--poster-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.poster-overlay-box:hover .upload-icon-circle {
+  transform: translateY(-3px) scale(1.1);
+}
+
+.placeholder-title {
+  font-size: clamp(0.85rem, 2.4vw, 1.25rem);
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Hover Action Pills when Image is uploaded */
+.image-hover-actions {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.poster-overlay-box.has-image:hover .image-hover-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.action-pill-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  color: #ffffff;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-pill-btn:hover {
+  background: rgba(197, 29, 36, 0.9);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.action-pill-btn.remove:hover {
+  background: rgba(239, 68, 68, 0.9);
+}
+
+/* Inline Editable Username directly on poster */
+.username-input-on-poster {
+  position: absolute;
+  left: 52.6%;
+  top: 50.8%;
+  width: 44%;
+  height: 3.8%;
+  background: transparent;
+  border: 1px dashed rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  color: #27272a;
+  font-family: var(--font-poster);
+  font-size: clamp(0.85rem, 2.2vw, 1.25rem);
+  font-weight: 700;
+  outline: none;
+  padding: 0 4px;
+  transition: all 0.2s ease;
+}
+
+.username-input-on-poster:hover {
+  border-color: var(--poster-red);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.username-input-on-poster:focus {
+  border: 1px solid var(--poster-red);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   Download Button
+   ========================================================================== */
+.actions-container {
+  margin-top: 1.8rem;
+  width: 100%;
+  max-width: 680px; /* Matched with desktop poster width */
+  display: flex;
+  justify-content: center;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.download-btn-premium {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--poster-red) 0%, #a8171d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 
+    0 10px 25px -5px var(--accent-glow),
+    0 4px 10px -3px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.download-btn-premium:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 15px 30px -5px var(--accent-glow),
+    0 6px 15px -3px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #d6222b 0%, #be1e25 100%);
+}
+
+.download-btn-premium:disabled {
+  background: var(--text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.footer-credits-centered {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   Crop Modal
+   ========================================================================== */
+.crop-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.25s ease forwards;
+  padding: 1.25rem;
+}
+
+.crop-modal {
+  background: rgba(17, 24, 39, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.crop-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.crop-modal-header h2 {
+  font-family: var(--font-poster);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.crop-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.crop-modal-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.crop-modal-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.crop-viewport.square-viewport {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  background: #0b0d12;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.7);
+  user-select: none;
+}
+
+.crop-viewport.square-viewport:active {
+  cursor: grabbing;
+}
+
+.crop-image {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  max-width: none !important;
+}
+
+.crop-viewport-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.crop-grid-line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.crop-grid-line.h-1 { top: 33.33%; left: 0; width: 100%; height: 1px; }
+.crop-grid-line.h-2 { top: 66.66%; left: 0; width: 100%; height: 1px; }
+.crop-grid-line.v-1 { left: 33.33%; top: 0; height: 100%; width: 1px; }
+.crop-grid-line.v-2 { left: 66.66%; top: 0; height: 100%; width: 1px; }
+
+.crop-tip-text {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.crop-slider-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.crop-slider-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.slider-input {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+.slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.crop-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--poster-red) 0%, #a8171d 100%);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #d6222b 0%, #be1e25 100%);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
