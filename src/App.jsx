@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Download, X, Upload, Trash2, ArrowUp, RefreshCw } from 'lucide-react';
-import posterBg from './bee387c4-bc5e-4f65-afd2-43f9ee1554bd.jpg';
+import posterBg from './artdistrict-carnival-s1.jpg';
 
 export default function App() {
   // --- STATE DEFINITIONS ---
@@ -204,7 +204,7 @@ export default function App() {
     }
 
     const drawProcess = async () => {
-      // 1. Draw Base Poster Image Template (New S17 Template)
+      // 1. Draw Base Poster Image Template (ArtDistrict Carnival S1)
       await new Promise((resolve) => {
         const baseImg = new Image();
         baseImg.crossOrigin = 'anonymous';
@@ -246,12 +246,12 @@ export default function App() {
             };
             img.src = imageSrc;
           } else {
-            // Draw default red box placeholder
-            ctx.fillStyle = '#c51d24';
+            // Draw default light-grey box placeholder (matches grey boxes on S1 poster)
+            ctx.fillStyle = '#C8D1DA';
             ctx.fillRect(x, y, w, h);
 
             // Dashed inner border
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+            ctx.strokeStyle = 'rgba(31, 41, 55, 0.45)';
             ctx.lineWidth = 3;
             ctx.setLineDash([8, 6]);
             ctx.strokeRect(x + 16, y + 16, w - 32, h - 32);
@@ -259,7 +259,7 @@ export default function App() {
             // White Circle with Upward Arrow
             const centerX = x + w / 2;
             const centerY = y + h / 2 - 16;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
             ctx.beginPath();
             ctx.arc(centerX, centerY, 24, 0, Math.PI * 2);
             ctx.fill();
@@ -270,14 +270,14 @@ export default function App() {
             ctx.fill();
 
             // Arrow symbol
-            ctx.fillStyle = '#c51d24';
+            ctx.fillStyle = '#C51D24';
             ctx.font = '900 20px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('↑', centerX, centerY - 1);
 
             // Label text below
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = '#1F2937';
             ctx.font = '700 22px "Outfit", system-ui, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'top';
@@ -289,30 +289,33 @@ export default function App() {
         });
       };
 
-      // 2. Draw Art Image (Left Red Box: x=0, y=736, w=514, h=378)
-      await drawBoxContent(artImage, 'Upload Artwork', 0, 736, 514, 378, 2);
+      // 2. Draw Art Image (Left Grey Box: x=129, y=676, w=358, h=355)
+      await drawBoxContent(artImage, 'Upload Artwork', 129, 676, 358, 355, 2);
 
-      // 3. Draw Artist Image (Right Red Box: x=520, y=736, w=560, h=378)
-      await drawBoxContent(artistImage, 'Upload Your Photo', 520, 736, 560, 378, 2);
+      // 3. Draw Artist Image (Right Grey Box: x=551, y=635, w=376, h=354)
+      await drawBoxContent(artistImage, 'Upload Your Photo', 551, 635, 376, 354, 2);
 
-      // 4. Draw Instagram Username Text directly on poster next to Instagram icon at (x=568, y=712)
-      const cleanUsername = username.trim() 
+      // 4. Draw Instagram Username vertically below the IG icon (icon x72-107, y675-710)
+      // Center x=89 (under icon); runs top-to-bottom in the red strip left of the Art box, clear of x129.
+      const cleanUsername = username.trim()
         ? username.trim().replace(/^@+/, '')
         : 'yourusername';
 
       ctx.save();
+      ctx.translate(89, 875);
+      ctx.rotate(Math.PI / 2);
       ctx.font = '700 26px "Outfit", system-ui, sans-serif';
-      ctx.fillStyle = '#27272a';
+      ctx.fillStyle = '#ffffff';
       ctx.textBaseline = 'middle';
-      ctx.textAlign = 'left';
-      ctx.fillText(cleanUsername, 568, 712);
+      ctx.textAlign = 'center';
+      ctx.fillText(cleanUsername, 0, 0);
       ctx.restore();
 
       // 5. Trigger download
       try {
         const dataUrl = canvas.toDataURL('image/png', 1.0);
         const link = document.createElement('a');
-        link.download = `ArtArtist_Carnival_S17_Poster_${Date.now()}.png`;
+        link.download = `ArtDistrict_Carnival_S1_Poster_${Date.now()}.png`;
         link.href = dataUrl;
         document.body.appendChild(link);
         link.click();
@@ -348,18 +351,18 @@ export default function App() {
       />
 
       <header className="app-header">
-        <h1 className="app-title">Art & Craft Carnival Poster Studio</h1>
-        <p className="app-subtitle">Click directly on the poster to upload photos & type your handle</p>
+        <h1 className="app-title">ArtDistrict Carnival S1 Poster Studio</h1>
+        <p className="app-subtitle">Click directly on the poster to upload Art & Artist photos & type your handle</p>
       </header>
 
       {/* --- POSTER PREVIEW --- */}
       <div className="poster-wrapper">
         <div className="poster-border-highlight" />
-        
-        <div className="poster-frame">
-          <img src={posterBg} alt="Poster Template" className="poster-template-bg" />
 
-          {/* ART PICTURE BOX (Left: x=0, y=736, w=514, h=378) */}
+        <div className="poster-frame">
+          <img src={posterBg} alt="ArtDistrict Carnival S1 Poster Template" className="poster-template-bg" />
+
+          {/* ART PICTURE BOX (Left grey box: x=129, y=676, w=358, h=355) */}
           <div 
             className={`poster-overlay-box sec-art-box ${!artImage ? 'empty' : 'has-image'}`}
             onClick={(e) => triggerFileUpload('art', e)}
@@ -388,7 +391,7 @@ export default function App() {
             )}
           </div>
 
-          {/* ARTIST PICTURE BOX (Right: x=520, y=736, w=560, h=378) */}
+          {/* ARTIST PICTURE BOX (Right grey box: x=551, y=635, w=376, h=354) */}
           <div 
             className={`poster-overlay-box sec-artist-box ${!artistImage ? 'empty' : 'has-image'}`}
             onClick={(e) => triggerFileUpload('artist', e)}
