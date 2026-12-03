@@ -278,7 +278,7 @@ body::before {
 .username-input-on-poster {
   position: absolute;
   left: 6.5%;
-  top: 53.5%;
+  top: 53.0%;
   width: 3.5%;
   height: 22.2%;
   background: transparent;
@@ -290,7 +290,7 @@ body::before {
   font-weight: 700;
   outline: none;
   padding: 4px 0;
-  text-align: center;
+  text-align: start;
   writing-mode: vertical-rl;
   text-orientation: mixed;
   transition: all 0.2s ease;
@@ -299,6 +299,10 @@ body::before {
 .username-input-on-poster:hover {
   border-color: #ffffff;
   background: rgba(255, 255, 255, 0.18);
+}
+
+.username-input-on-poster::placeholder {
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .username-input-on-poster:focus {

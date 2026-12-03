@@ -6,7 +6,7 @@ export default function App() {
   // --- STATE DEFINITIONS ---
   const [artImage, setArtImage] = useState(null);
   const [artistImage, setArtistImage] = useState(null);
-  const [username, setUsername] = useState('yourusername');
+  const [username, setUsername] = useState('');
 
   const [isExporting, setIsExporting] = useState(false);
   const fileInputRef = useRef(null);
@@ -295,19 +295,19 @@ export default function App() {
       // 3. Draw Artist Image (Right Grey Box: x=551, y=635, w=376, h=354)
       await drawBoxContent(artistImage, 'Upload Your Photo', 551, 635, 376, 354, 2);
 
-      // 4. Draw Instagram Username vertically below the IG icon (icon x72-107, y675-710)
-      // Center x=89 (under icon); runs top-to-bottom in the red strip left of the Art box, clear of x129.
+      // 4. Draw Instagram Username vertically starting below the IG icon (icon x72-107, y675-710)
+      // Start x=89 (under icon), y=725 (just below icon); runs top-to-bottom in the red strip left of the Art box.
       const cleanUsername = username.trim()
         ? username.trim().replace(/^@+/, '')
         : 'yourusername';
 
       ctx.save();
-      ctx.translate(89, 875);
+      ctx.translate(89, 725);
       ctx.rotate(Math.PI / 2);
       ctx.font = '700 26px "Outfit", system-ui, sans-serif';
       ctx.fillStyle = '#ffffff';
       ctx.textBaseline = 'middle';
-      ctx.textAlign = 'center';
+      ctx.textAlign = 'left';
       ctx.fillText(cleanUsername, 0, 0);
       ctx.restore();
 
@@ -426,6 +426,7 @@ export default function App() {
             className="username-input-on-poster"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
+            onFocus={(e) => e.target.select()}
             placeholder="yourusername"
             title="Click to edit handle directly on poster"
           />
